@@ -18,6 +18,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::resource('students', StudentController::class);
+    Route::get('course/search', [CourseController::class, 'search'])->name(('course.serach'));
     Route::resource('courses', CourseController::class);
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
